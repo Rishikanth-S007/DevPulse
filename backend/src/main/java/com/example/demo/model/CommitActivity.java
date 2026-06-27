@@ -32,6 +32,7 @@ public class CommitActivity {
     private Repository repository;
 
     public CommitActivity(){
-        this.commitDate
+        this.commitDate=LocalDateTime.now();
+        this.commitHash=UU
     }
 }
