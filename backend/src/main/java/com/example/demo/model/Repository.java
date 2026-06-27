@@ -2,7 +2,6 @@ package com.example.demo.model;
 
 import java.time.LocalDateTime;
 
-import org.hibernate.validator.constraints.ru.INN;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -33,4 +32,8 @@ public class Repository {
     @ManyToOne
     @JoinColumn(name = "user_id")
     private User user;
+
+    public Repository(){
+        this.createdAt=LocalDateTime.now();
+    }
 }
