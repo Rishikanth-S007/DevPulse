@@ -23,8 +23,8 @@ public class SystemActivity {
     public SystemActivity(){}
     public SystemActivity(String activityType,String description,String performedBy){
         this.timestamp=LocalDateTime.now();
-        this.description=description;
         this.activityType=activityType;
+        this.description=description;
         this.performedBy=performedBy;
     }
     
