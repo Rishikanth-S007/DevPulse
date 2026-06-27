@@ -1,12 +1,19 @@
 package com.example.demo.model;
 
 import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
 import jakarta.persistence.Table;
+import jakarta.validation.constraints.Pattern;
 
 @Entity
 @Table(name = "system_activity")
 public class SystemActivity {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+    @Pattern(regexp = "LOGIN|REPO_SYNC|SETTING_CHANGE|USER_UPDATE")
     private String activityType;
     private String description;
     private String performedBy;
