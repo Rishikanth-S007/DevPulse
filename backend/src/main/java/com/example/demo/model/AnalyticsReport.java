@@ -21,5 +21,8 @@ public class AnalyticsReport {
     private LocalDateTime generatedAt;
     @Column(columnDefinition = "TEXT")
     private String summary;
+    public AnalyticsReport(){
+        this.generatedAt=LocalDateTime.now();
+    }
     
 }
