@@ -19,9 +19,10 @@ public class SystemActivity {
     private String activityType;
     private String description;
     private String performedBy;
-    private LocalDateTime timeStamp;
+    private LocalDateTime timestamp;
+    public SystemActivity(){}
     public SystemActivity(String activityType,String description,String performedBy){
-        this.timeStamp=LocalDateTime.now();
+        this.timestamp=LocalDateTime.now();
         this.description=description;
         this.activityType=activityType;
         this.performedBy=performedBy;
