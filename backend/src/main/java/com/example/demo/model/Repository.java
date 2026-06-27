@@ -18,7 +18,7 @@ import jakarta.validation.constraints.Pattern;
 @Table(name = "repositories")
 public class Repository {
     @Id
-    @GeneratedValue(GenerationType.IDENTITY)
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
     @Column(name = "repo_name",nullable = false)
     private String repoName;
@@ -32,5 +32,5 @@ public class Repository {
     private LocalDateTime createdAt;
     @ManyToOne
     @JoinColumn(name = "user_id")
-    private user;
+    private User user;
 }
