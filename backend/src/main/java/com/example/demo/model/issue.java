@@ -11,7 +11,7 @@ import jakarta.validation.constraints.Pattern;
 
 @Entity
 @Table(name = "issues")
-public class issue {
+public class Issue {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
