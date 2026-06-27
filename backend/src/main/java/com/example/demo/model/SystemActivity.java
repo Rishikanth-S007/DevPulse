@@ -1,5 +1,7 @@
 package com.example.demo.model;
 
+import java.time.LocalDateTime;
+
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -18,5 +20,10 @@ public class SystemActivity {
     private String description;
     private String performedBy;
     private LocalDateTime timeStamp;
+    public SystemActivity(){
+        this.timeStamp=LocalDateTime.now();
+        this.description=description;
+        
+    }
     
 }
