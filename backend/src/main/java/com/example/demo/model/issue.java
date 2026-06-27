@@ -15,6 +15,7 @@ public class issue {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+    private String title;
     @Pattern(regexp = "OPEN|CLOSED")
     private String status;
     @Pattern(regexp = "LOW|MEDIUM|HIGH")
