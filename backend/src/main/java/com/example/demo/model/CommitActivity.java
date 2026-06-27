@@ -1,6 +1,7 @@
 package com.example.demo.model;
 
 import java.time.LocalDateTime;
+import java.util.UUID;
 
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -33,6 +34,6 @@ public class CommitActivity {
 
     public CommitActivity(){
         this.commitDate=LocalDateTime.now();
-        this.commitHash=UU
+        this.commitHash=UUID.randomUUID().toString().replace("-", "").substring(0,8);
     }
 }
