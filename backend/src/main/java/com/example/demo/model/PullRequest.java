@@ -15,10 +15,14 @@ public class PullRequest {
     private String title;
 
     private String description;
-    @Pattern(regexp = "OPEN|MERGED|REJECTED")
+    @Pattern(regexp = "OPEN|MERGED|REJECTED|REVIEWING")
     private String status;
     private LocalDateTime createdAt;
     private LocalDateTime mergedAt;
     private Repository repository;
     private User createdBy;
+
+    public PullRequest(){
+        this.createdAt=LocalDateTime.now();
+    }
 }
