@@ -6,7 +6,10 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
+import jakarta.validation.constraints.Pattern;
 
 @Entity
 @Table(name = "commit_activities")
@@ -18,9 +21,17 @@ public class CommitActivity {
     private String commitHash;
 
     private String message;
-    
+
     private String author;
+
     private LocalDateTime commitDate;
-    private String status;
+    @Pattern(regexp = "PENDING|VERIFIED|REJECTED")
+    private String status="PENDING";
+    @ManyToOne
+    @JoinColumn(name = "repository_id")
     private Repository repository;
+
+    public CommitActivity(){
+        this.commitDate
+    }
 }
