@@ -7,6 +7,7 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Size;
 
 @Entity
 @Table(name = "users")
@@ -14,10 +15,14 @@ public class User {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;    
-    @Column()
-    
-    private String username;    
-    private String password;    
+    @Column(unique = true)
+    @NotBlank
+    @Size(max = 50)
+    private String username;
+    @NotBlank
+    @Size(max = 120)    
+    private String password;
+    @NotBlank    
     private String role;    
     private String fullName;    
     private String email;    
