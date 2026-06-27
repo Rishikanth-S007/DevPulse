@@ -1,7 +1,5 @@
 package com.example.demo.model;
 
-import com.example.demo.model.enums.Role;
-
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
@@ -12,6 +10,7 @@ import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
 
 @Entity
@@ -28,8 +27,8 @@ public class User {
     @Size(max = 120)    
     private String password;
     @NotBlank   
-    @Enumerated(EnumType.STRING) 
-    private Role role;
+    @Pattern(regexp = "ROLE_ADMIN|ROLE_DEVELOPER|ROLE_MANAGER")
+    private String role;
     @NotBlank    
     private String fullName;
     @NotBlank
@@ -40,7 +39,7 @@ public class User {
         this.username=username;
         this.email=email;
         this.password=password;
-        this.role=Role.valueOf(role);
+        this.role=role;
         this.fullName=fullName;
     }
 }
