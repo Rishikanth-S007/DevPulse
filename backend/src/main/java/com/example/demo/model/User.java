@@ -36,5 +36,11 @@ public class User {
     @Email
     @Column(unique = true)    
     private String email;    
-    public User(String username,StringString password,String role)
+    public User(String username,String email,String password,String role,String fullName){
+        this.username=username;
+        this.email=email;
+        this.password=password;
+        this.role=Role.valueOf(role);
+        this.fullName=fullName;
+    }
 }
