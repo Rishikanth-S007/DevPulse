@@ -36,4 +36,5 @@ public class User {
     @Email
     @Column(unique = true)    
     private String email;    
+    public User(String username,StringString password,String role)
 }
