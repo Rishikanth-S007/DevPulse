@@ -33,6 +33,7 @@ public class User {
     @NotBlank    
     private String fullName;
     @NotBlank
-    @Email    
+    @Email
+    @Column(unique = true)    
     private String email;    
 }
