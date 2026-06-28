@@ -12,6 +12,6 @@ public interface PullRequestRepository extends JpaRepository<PullRequest,Long> {
     long countByRepositoryIdAndStatus(Long repositoryId,String status);
     long countByStatus(String status);
     List<PullRequest>findByCreatedBy(User user);
-    long countByCreatedByAndStatus(User createdBy)
+    long countByCreatedByAndStatus(User createdBy,String status);
 
 }
