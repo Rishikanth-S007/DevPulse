@@ -1,5 +1,6 @@
 package com.example.demo.repository;
 
-public class SystemActivityRepository {
+public interface SystemActivityRepository extends {
+
     
 }
