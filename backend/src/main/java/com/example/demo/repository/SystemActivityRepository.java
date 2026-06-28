@@ -1,6 +1,12 @@
 package com.example.demo.repository;
 
-public interface SystemActivityRepository extends {
+import java.util.List;
 
-    
+import org.springframework.data.jpa.repository.JpaRepository;
+
+import com.example.demo.model.SystemActivity;
+
+public interface SystemActivityRepository extends JpaRepository<SystemActivity,Long>{
+
+    List<SystemActivity>findByOrderByTimestampDesc();
 }
