@@ -33,7 +33,8 @@ public class User {
     @NotBlank
     @Email
     @Column(unique = true)    
-    private String email;    
+    private String email;  
+    public User(){}  
     public User(String username,String email,String password,String role,String fullName){
         this.username=username;
         this.email=email;
