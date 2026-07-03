@@ -1,11 +1,16 @@
 package com.example.demo.controller;
 
+import java.util.List;
+
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.example.demo.model.Repository;
 import com.example.demo.service.RepositoryService;
 
 @RestController
@@ -16,6 +21,8 @@ public class RepositoryController {
     RepositoryService repositoryService;
     @GetMapping()
     public ResponseEntity<List<Repository>> getAllRepositories(){
+        
+        return ResponseBody(HttpStatus.OK).body();
 
     }
 
