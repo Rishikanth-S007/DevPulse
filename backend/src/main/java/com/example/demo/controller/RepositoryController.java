@@ -21,8 +21,7 @@ public class RepositoryController {
     RepositoryService repositoryService;
     @GetMapping()
     public ResponseEntity<List<Repository>> getAllRepositories(){
-
-    
+        return ResponseEntity.status(H)
     }
 
 }
