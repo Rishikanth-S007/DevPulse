@@ -20,5 +20,8 @@ public class RepositoryController {
     @Autowired
     RepositoryService repositoryService;
 
-    
+    @GetMapping
+    public ResponseEntity<List<Repository>> getAllRepositories(){
+        
+    }
 }
