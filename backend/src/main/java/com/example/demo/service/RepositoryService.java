@@ -19,7 +19,7 @@ public class RepositoryService {
     public Repository getRepositoryById(Long id){
         return repo.findById(id).orElseThrow(() -> new RuntimeException("Repository not found with id"+id));
     }
-    public void saveRepository(){
-        
+    public void saveRepository(Repository repository){
+        repo.save(repository);
     }
 }
