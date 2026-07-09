@@ -35,6 +35,7 @@ public class RepositoryController {
 
     @PostMapping
     public ResponseEntity<String> createRepository(@RequestBody Repository repository){
-
+        
+        return ResponseEntity.status(HttpStatus.CREATED).body("Repository created sucessfully");
     }
 }
