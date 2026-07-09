@@ -22,6 +22,8 @@ public class RepositoryController {
 
     @GetMapping
     public ResponseEntity<List<Repository>> getAllRepositories(){
-        return ResponseEntity.status(HttpStatus.OK).body()
+        return ResponseEntity.status(HttpStatus.OK).body(repositoryService.getAllRepositories());
     }
+    @GetMapping(/{id})
+    public ResponseEntity<Repository>getById
 }
