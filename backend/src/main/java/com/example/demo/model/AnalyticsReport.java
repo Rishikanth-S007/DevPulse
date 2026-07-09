@@ -9,8 +9,16 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 import jakarta.validation.constraints.Pattern;
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
 
 @Entity
+@Getter
+@Setter
+@NoArgsConstructor
+@AllArgsConstructor
 @Table(name = "analytics_reports")
 public class AnalyticsReport {
     @Id
@@ -21,8 +29,4 @@ public class AnalyticsReport {
     private LocalDateTime generatedAt;
     @Column(columnDefinition = "TEXT")
     private String summary;
-    public AnalyticsReport(){
-        this.generatedAt=LocalDateTime.now();
-    }
-    
 }
