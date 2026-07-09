@@ -17,6 +17,6 @@ public class RepositoryService {
         return repo.findAll();
     }
     public Repository getRepositoryById(Long id){
-        return repo.findById(id).or;
+        return repo.findById(id).orElseThrow(() -> new RuntimeException("Repository not found with id"+id));
     }
 }
