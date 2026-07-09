@@ -16,4 +16,5 @@ public class RepositoryService {
     public List<Repository> getAllRepositories(){
         return repo.findAll();
     }
+    public Repository get
 }
