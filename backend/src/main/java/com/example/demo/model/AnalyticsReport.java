@@ -17,7 +17,7 @@ import lombok.Setter;
 @Entity
 @Getter
 @Setter
-@NoArgsConstructor
+// @NoArgsConstructor
 @AllArgsConstructor
 @Table(name = "analytics_reports")
 public class AnalyticsReport {
@@ -29,4 +29,8 @@ public class AnalyticsReport {
     private LocalDateTime generatedAt;
     @Column(columnDefinition = "TEXT")
     private String summary;
+    public AnalyticsReport(){
+        this.generatedAt=LocalDateTime.now();
+    }
+    
 }
