@@ -16,5 +16,7 @@ public class RepositoryService {
     public List<Repository> getAllRepositories(){
         return repo.findAll();
     }
-    public Repository get
+    public Repository getRepositoryById(Long id){
+        return repo.findById(id).or;
+    }
 }
