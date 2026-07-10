@@ -14,6 +14,6 @@ public class PullRequestService {
     private PullRequestRepository repository;
 
     public List<PullRequest> getAllPullRequests(){
-        
+
     }
 }
