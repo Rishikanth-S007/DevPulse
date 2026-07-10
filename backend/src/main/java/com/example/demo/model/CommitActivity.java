@@ -11,9 +11,14 @@ import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 import jakarta.validation.constraints.Pattern;
+import lombok.Getter;
+import lombok.Setter;
 
 @Entity
 @Table(name = "commit_activities")
+@Getter
+@Setter
+
 public class CommitActivity {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
