@@ -13,5 +13,7 @@ public class PullRequestService {
     @Autowired
     private PullRequestRepository repository;
 
-    public List<PullRequest>
+    public List<PullRequest> getAllPullRequests(){
+        
+    }
 }
