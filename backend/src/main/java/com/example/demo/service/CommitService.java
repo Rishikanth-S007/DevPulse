@@ -13,5 +13,11 @@ public class CommitService {
     @Autowired
     private CommitActivityRepository repository;
 
-    public List<CommitActivity> getAllCommits()
+    public List<CommitActivity> getAllCommits(){
+        return repository.findAll();
+    }
+
+    public List<CommitActivity> getCommitsByRepo(Long repoid){
+        
+    }
 }
