@@ -8,9 +8,11 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 import jakarta.validation.constraints.Pattern;
+import lombok.Data;
 
 @Entity
 @Table(name = "system_activity")
+@Data
 public class SystemActivity {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)

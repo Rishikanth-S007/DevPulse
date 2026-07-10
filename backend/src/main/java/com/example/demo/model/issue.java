@@ -8,9 +8,13 @@ import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 import jakarta.validation.constraints.Pattern;
+import lombok.Getter;
+import lombok.Setter;
 
 @Entity
 @Table(name = "issues")
+@Getter
+@Setter
 public class Issue {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)

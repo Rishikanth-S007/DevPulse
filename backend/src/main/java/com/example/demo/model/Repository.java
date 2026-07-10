@@ -12,9 +12,11 @@ import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 import jakarta.validation.constraints.Pattern;
+import lombok.Data;
 
 @Entity
 @Table(name = "repositories")
+@Data
 public class Repository {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
