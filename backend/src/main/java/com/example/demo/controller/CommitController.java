@@ -1,8 +1,9 @@
 package com.example.demo.controller;
 
-/**
- * CommitController
- */
+import org.springframework.web.bind.annotation.RestController;
+
+@RestController
+
 public class CommitController {
 
     
