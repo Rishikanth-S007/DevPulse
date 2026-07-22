@@ -15,7 +15,5 @@ public class AuthService {
     private final AuthenticationManager authenticationManager;
     private final UserRepository userRepository;
     private final PasswordEncoder passwordEncoder;
-    private final JwtUtils jwtUtils;
-
-    public JwtResponse authenticateUser()
+    private final JwtUtil jwtUtil;
 }
