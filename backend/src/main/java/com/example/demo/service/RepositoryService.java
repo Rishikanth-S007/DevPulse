@@ -55,6 +55,6 @@ public class RepositoryService {
         Repository repository=getRepositoryById(id);
         User currentUser=getCurrentUser();
 
-        boolean isOwner=repository.getUser()
+        boolean isOwner=repository.getUser()!=null && repository.getUser().getId().equals(currentUser.getId());
     }
 }
