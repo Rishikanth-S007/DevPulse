@@ -22,9 +22,9 @@ public class RepositoryService {
         return userRepository.findByUsername(username).orElseThrow(() -> new RuntimeException("User not found"));
     }
     private boolean isPrivileged(User user){
-        return "ROLE_ADMIN"
+        return "ROLE_ADMIN".equals(user.getRole()) || "ROLE_MANAGER".equals(user.getRole());
     }
-
+    public 
     public List<Repository> getAllRepositories(){
         return repo.findAll();
     }
