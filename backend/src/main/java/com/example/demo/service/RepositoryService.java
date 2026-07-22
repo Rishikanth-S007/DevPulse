@@ -51,5 +51,10 @@ public class RepositoryService {
         }
         return repositoryRepository.findByUser(user);
     }
-    public Repository updaRepository
+    public Repository updateRepository(Long id,Repository repositoryDetails){
+        Repository repository=getRepositoryById(id);
+        User currentUser=getCurrentUser();
+
+        boolean isOwner=repository.getUser()
+    }
 }
