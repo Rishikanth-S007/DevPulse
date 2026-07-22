@@ -32,7 +32,7 @@ public class RepositoryService {
             return repositoryRepository.save(repository);
         }
         catch(DataIntegrityViolationException ex){
-            throw new 
+            throw new Repositository
         }
     }
     public List<Repository> getAllRepositories(){
