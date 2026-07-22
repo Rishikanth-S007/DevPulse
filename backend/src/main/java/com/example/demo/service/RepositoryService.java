@@ -35,7 +35,7 @@ public class RepositoryService {
             return repositoryRepository.save(repository);
         }
         catch(DataIntegrityViolationException ex){
-            throw new RepositositoryConflictEx
+            
         }
     }
     public List<Repository> getAllRepositories(){
@@ -44,7 +44,7 @@ public class RepositoryService {
     public Repository getRepositoryById(Long id){
         return repositoryRepository.findById(id).orElseThrow(() -> new RuntimeException("Repository not found with id"+id));
     }
-    public void saveRepository(Repository repository){
+    public List<Repository> getOwnedRepositories(Repository repository){
         repositoryRepository.save(repository);
     }
 }
