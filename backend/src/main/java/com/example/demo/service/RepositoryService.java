@@ -19,7 +19,10 @@ public class RepositoryService {
 
     private User getCurrentUser(){
         String username=SecurityContextHolder.getContext().getAuthentication().getName();
-        return userRepository.findByUsername(username).
+        return userRepository.findByUsername(username).orElseThrow(() -> new RuntimeException("User not found"));
+    }
+    private boolean isPrivileged(User user){
+        return "ROLE_ADMIN"
     }
 
     public List<Repository> getAllRepositories(){
