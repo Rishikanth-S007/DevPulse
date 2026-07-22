@@ -15,6 +15,5 @@ public class AuthService {
     private final AuthenticationManager authenticationManager;
     private final UserRepository userRepository;
     private final PasswordEncoder passwordEncoder;
-    
-    public 
+    public MessageResponse registerUser 
 }
