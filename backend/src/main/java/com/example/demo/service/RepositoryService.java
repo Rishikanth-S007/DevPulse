@@ -24,7 +24,13 @@ public class RepositoryService {
     private boolean isPrivileged(User user){
         return "ROLE_ADMIN".equals(user.getRole()) || "ROLE_MANAGER".equals(user.getRole());
     }
-    public 
+    public Repository saveRepository(Repository repository){
+        User user=getCurrentUser();
+        repository.setUser(user);
+        try{
+            return repositoryR
+        }
+    }
     public List<Repository> getAllRepositories(){
         return repo.findAll();
     }
