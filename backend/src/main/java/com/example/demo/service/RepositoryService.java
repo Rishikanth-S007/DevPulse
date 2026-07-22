@@ -15,7 +15,7 @@ import com.example.demo.repository.UserRepository;
 @Service
 public class RepositoryService {
     @Autowired
-    private RepositoryRepository repo;
+    private RepositoryRepository repositoryRepository;
     private UserRepository userRepository;
 
     private User getCurrentUser(){
@@ -29,17 +29,17 @@ public class RepositoryService {
         User user=getCurrentUser();
         repository.setUser(user);
         try{
-            return repo.save(repository);
+            return repositoryRepository.save(repository);
         }
         catch(DataIntegrityViolationException ex){
             throw new RepositoryConflictException
         }
     }
     public List<Repository> getAllRepositories(){
-        return repo.findAll();
+        return repositoryRepository.findAll();
     }
     public Repository getRepositoryById(Long id){
-        return repo.findById(id).orElseThrow(() -> new RuntimeException("Repository not found with id"+id));
+        return repositoryRepository.findById(id).orElseThrow(() -> new RuntimeException("Repository not found with id"+id));
     }
     public void saveRepository(Repository repository){
         repo.save(repository);
