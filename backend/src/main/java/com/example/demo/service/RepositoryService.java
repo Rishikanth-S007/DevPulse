@@ -3,6 +3,7 @@ package com.example.demo.service;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
 
@@ -28,7 +29,10 @@ public class RepositoryService {
         User user=getCurrentUser();
         repository.setUser(user);
         try{
-            return repositoryR
+            return repo.save(repository);
+        }
+        catch(DataIntegrityViolationException ex){
+            throw new RepositoryConflictException
         }
     }
     public List<Repository> getAllRepositories(){
