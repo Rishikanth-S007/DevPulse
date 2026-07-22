@@ -44,7 +44,12 @@ public class RepositoryService {
     public Repository getRepositoryById(Long id){
         return repositoryRepository.findById(id).orElseThrow(() -> new RuntimeException("Repository not found with id"+id));
     }
-    public List<Repository> getOwnedRepositories(Repository repository){
-        repositoryRepository.save(repository);
+    public List<Repository> getOwnedRepositories(){
+        User user=getCurrentUser();
+        if(isPrivileged(user)){
+            return repositoryRepository.findAll();
+        }
+        return repositoryRepository.findByUser(user);
     }
+    public Repository updaRepository
 }
