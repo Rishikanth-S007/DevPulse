@@ -7,11 +7,13 @@ import org.springframework.stereotype.Service;
 
 import com.example.demo.model.Repository;
 import com.example.demo.repository.RepositoryRepository;
+import com.example.demo.repository.UserRepository;
 
 @Service
 public class RepositoryService {
     @Autowired
     private RepositoryRepository repo;
+    private UserRepository userRepository;
 
     public List<Repository> getAllRepositories(){
         return repo.findAll();
