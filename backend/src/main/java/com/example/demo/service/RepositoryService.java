@@ -3,9 +3,11 @@ package com.example.demo.service;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
 
 import com.example.demo.model.Repository;
+import com.example.demo.model.User;
 import com.example.demo.repository.RepositoryRepository;
 import com.example.demo.repository.UserRepository;
 
@@ -14,6 +16,11 @@ public class RepositoryService {
     @Autowired
     private RepositoryRepository repo;
     private UserRepository userRepository;
+
+    private User getCurrentUser(){
+        String username=SecurityContextHolder.getContext().getAuthentication().getName();
+        return userRepository.findByUsername(username).
+    }
 
     public List<Repository> getAllRepositories(){
         return repo.findAll();
