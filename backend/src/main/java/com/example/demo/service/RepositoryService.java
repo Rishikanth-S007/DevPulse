@@ -31,12 +31,8 @@ public class RepositoryService {
     public Repository saveRepository(Repository repository){
         User user=getCurrentUser();
         repository.setUser(user);
-        try{
-            return repositoryRepository.save(repository);
-        }
-        catch(DataIntegrityViolationException ex){
-            
-        }
+        return repositoryRepository.save(repository);
+        
     }
     public List<Repository> getAllRepositories(){
         return repositoryRepository.findAll();
