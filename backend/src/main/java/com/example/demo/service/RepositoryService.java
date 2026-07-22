@@ -12,7 +12,10 @@ import com.example.demo.model.User;
 import com.example.demo.repository.RepositoryRepository;
 import com.example.demo.repository.UserRepository;
 
+import lombok.RequiredArgsConstructor;
+
 @Service
+@RequiredArgsConstructor
 public class RepositoryService {
     @Autowired
     private RepositoryRepository repositoryRepository;
@@ -32,7 +35,7 @@ public class RepositoryService {
             return repositoryRepository.save(repository);
         }
         catch(DataIntegrityViolationException ex){
-            throw new Repositository
+            throw new RepositositoryConflictEx
         }
     }
     public List<Repository> getAllRepositories(){
