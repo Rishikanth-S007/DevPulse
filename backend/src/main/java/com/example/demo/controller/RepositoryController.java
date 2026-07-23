@@ -1,41 +1,54 @@
 package com.example.demo.controller;
 
-import java.util.List;
-
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.HttpStatus;
-// import org.springframework.http.HttpStatusCode;
-import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-// import org.springframework.web.bind.annotation.ResponseBody;
-import org.springframework.web.bind.annotation.RestController;
-
 import com.example.demo.model.Repository;
 import com.example.demo.service.RepositoryService;
+import lombok.RequiredArgsConstructor;
+import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
 
 @RestController
-@RequestMapping("api/repositories")
-
+@RequestMapping("/api/repositories")
+@RequiredArgsConstructor
 public class RepositoryController {
-    @Autowired
-    RepositoryService repositoryService;
+
+    private final RepositoryService repositoryService;
 
     @GetMapping
-    public ResponseEntity<List<Repository>> getAllRepositories(){
-        return ResponseEntity.status(HttpStatus.OK).body(repositoryService.getAllRepositories());
+    @PreAuthorize("hasRole('ADMIN') or hasRole('DEVELOPER')")
+    public ResponseEntity<List<Repository>> getAllRepositories() {
+        return ResponseEntity.ok(repositoryService.getAllRepositories());
     }
+
+    @GetMapping("/owned")
+    public ResponseEntity<List<Repository>> getOwnedRepositories() {
+        return ResponseEntity.ok(repositoryService.getOwnedRepositories());
+    }
+
     @GetMapping("/{id}")
-    public ResponseEntity<Repository>getById(@PathVariable Long id){
-        return ResponseEntity.status(HttpStatus.OK).body(repositoryService.getRepositoryById(id));
+    public ResponseEntity<Repository> getRepositoryById(@PathVariable Long id) {
+        return ResponseEntity.ok(repositoryService.getRepositoryById(id));
     }
 
     @PostMapping
-    public ResponseEntity<String> createRepository(@RequestBody Repository repository){
+    @PreAuthorize("hasRole('ADMIN') or hasRole('DEVELOPER')")
+    public ResponseEntity<String> createRepository(@RequestBody Repository repository) {
         repositoryService.saveRepository(repository);
-        return ResponseEntity.status(HttpStatus.CREATED).body("Repository created sucessfully");
+        return ResponseEntity.status(201).body("Repository created successfully.");
+    }
+
+    @PutMapping("/{id}")
+    public ResponseEntity<String> updateRepository(@PathVariable Long id, @RequestBody Repository repository) {
+        repositoryService.updateRepository(id, repository);
+        return ResponseEntity.ok("Repository updated successfully.");
+    }
+
+    @DeleteMapping("/{id}")
+    @PreAuthorize("hasRole('ADMIN') or hasRole('DEVELOPER')")
+    public ResponseEntity<String> deleteRepository(@PathVariable Long id) {
+        repositoryService.deleteRepository(id);
+        return ResponseEntity.ok("Repository deleted successfully.");
     }
 }
