@@ -1,17 +1,12 @@
 package com.example.demo.dto;
 
-import lombok.AllArgsConstructor;
-import lombok.Data;
-import lombok.NoArgsConstructor;
+import lombok.Getter;
+import lombok.Setter;
 
-/**
- * CommitDTO
- */
-@Data
-@NoArgsConstructor
-@AllArgsConstructor
+@Getter
+@Setter
 public class CommitDTO {
-    
+
     private String message;
     private String commitHash;
     private Long repositoryId;
