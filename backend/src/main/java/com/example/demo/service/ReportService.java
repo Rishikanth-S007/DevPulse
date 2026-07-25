@@ -1,115 +1,60 @@
 package com.example.demo.service;
 
-import com.example.demo.exception.RepositoryConflictException;
-import com.example.demo.exception.RepositoryNotFoundException;
-import com.example.demo.model.Repository;
-import com.example.demo.model.User;
+import com.example.demo.repository.PullRequestRepository;
 import com.example.demo.repository.RepositoryRepository;
 import com.example.demo.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
-import org.springframework.dao.DataIntegrityViolationException;
-import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDateTime;
+import java.util.HashMap;
 import java.util.List;
-
-public interface RepositoryService {
-
-    Repository saveRepository(Repository repository);
-
-    List<Repository> getAllRepositories();
-
-    Repository getRepositoryById(Long id);
-
-    List<Repository> getOwnedRepositories();
-
-    Repository updateRepository(Long id, Repository repositoryDetails);
-
-    void deleteRepository(Long id);
-}
+import java.util.Map;
 
 @Service
 @RequiredArgsConstructor
-class RepositoryServiceImpl implements RepositoryService {
+public class ReportService {
 
-    private final RepositoryRepository repositoryRepository;
     private final UserRepository userRepository;
+    private final RepositoryRepository repositoryRepository;
+    private final PullRequestRepository pullRequestRepository;
 
-    private User getCurrentUser() {
-        String username = SecurityContextHolder.getContext().getAuthentication().getName();
-        return userRepository.findByUsername(username)
-                .orElseThrow(() -> new RuntimeException("User not found"));
+    public List<Map<String, Object>> getTeamReports() {
+        long userCount = userRepository.count();
+
+        Map<String, Object> report = new HashMap<>();
+        report.put("id", 1L);
+        report.put("reportType", "TEAM");
+        report.put("generatedAt", LocalDateTime.now());
+        report.put("summary", "System-wide team participation analysis. Total registered users: "
+                + userCount + ". Active contributors monitored: " + userCount + ".");
+
+        return List.of(report);
     }
 
-    private boolean isPrivileged(User user) {
-        return "ROLE_ADMIN".equals(user.getRole()) || "ROLE_MANAGER".equals(user.getRole());
+    public List<Map<String, Object>> getRepositoryReports() {
+        long repoCount = repositoryRepository.count();
+
+        Map<String, Object> report = new HashMap<>();
+        report.put("id", 2L);
+        report.put("reportType", "REPOSITORY");
+        report.put("generatedAt", LocalDateTime.now());
+        report.put("summary", "Portfolio overview for " + repoCount
+                + " managed repositories. Platform distribution: GitHub/GitLab integrated.");
+
+        return List.of(report);
     }
 
-    @Override
-    public Repository saveRepository(Repository repository) {
-        User user = getCurrentUser();
-        repository.setUser(user);
-        try {
-            return repositoryRepository.save(repository);
-        } catch (DataIntegrityViolationException ex) {
-            throw new RepositoryConflictException("Repository with this URL already exists");
-        }
-    }
+    public List<Map<String, Object>> getActivityReports() {
+        long mergedCount = pullRequestRepository.countByStatus("MERGED");
 
-    @Override
-    public List<Repository> getAllRepositories() {
-        return repositoryRepository.findAll();
-    }
+        Map<String, Object> report = new HashMap<>();
+        report.put("id", 3L);
+        report.put("reportType", "ACTIVITY");
+        report.put("generatedAt", LocalDateTime.now());
+        report.put("summary", "Pulse activity summary. Current status: " + mergedCount
+                + " Pull Requests successfully merged into production branches.");
 
-    @Override
-    public Repository getRepositoryById(Long id) {
-        return repositoryRepository.findById(id)
-                .orElseThrow(() -> new RepositoryNotFoundException("Repository not found with id: " + id));
-    }
-
-    @Override
-    public List<Repository> getOwnedRepositories() {
-        User user = getCurrentUser();
-        if (isPrivileged(user)) {
-            return repositoryRepository.findAll();
-        }
-        return repositoryRepository.findByUser(user);
-    }
-
-    @Override
-    public Repository updateRepository(Long id, Repository repositoryDetails) {
-        Repository repository = getRepositoryById(id);
-        User currentUser = getCurrentUser();
-
-        boolean isOwner = repository.getUser() != null
-                && repository.getUser().getId().equals(currentUser.getId());
-
-        if (!isPrivileged(currentUser) && !isOwner) {
-            throw new RuntimeException("You do not have permission to update this repository");
-        }
-
-        repository.setRepoName(repositoryDetails.getRepoName());
-        repository.setPlatform(repositoryDetails.getPlatform());
-        repository.setOwner(repositoryDetails.getOwner());
-        repository.setRepoUrl(repositoryDetails.getRepoUrl());
-
-        return repositoryRepository.save(repository);
-    }
-
-    @Override
-    public void deleteRepository(Long id) {
-        Repository repository = repositoryRepository.findById(id)
-                .orElseThrow(() -> new RepositoryNotFoundException("Repository not found"));
-
-        User currentUser = getCurrentUser();
-
-        boolean isOwner = repository.getUser() != null
-                && repository.getUser().getId().equals(currentUser.getId());
-
-        if (!isPrivileged(currentUser) && !isOwner) {
-            throw new RuntimeException("You do not have permission to delete this repository");
-        }
-
-        repositoryRepository.deleteById(id);
+        return List.of(report);
     }
 }

@@ -13,9 +13,24 @@ import org.springframework.stereotype.Service;
 
 import java.util.List;
 
+public interface RepositoryService {
+
+    Repository saveRepository(Repository repository);
+
+    List<Repository> getAllRepositories();
+
+    Repository getRepositoryById(Long id);
+
+    List<Repository> getOwnedRepositories();
+
+    Repository updateRepository(Long id, Repository repositoryDetails);
+
+    void deleteRepository(Long id);
+}
+
 @Service
 @RequiredArgsConstructor
-public class RepositoryService {
+class RepositoryServiceImpl implements RepositoryService {
 
     private final RepositoryRepository repositoryRepository;
     private final UserRepository userRepository;
@@ -30,6 +45,7 @@ public class RepositoryService {
         return "ROLE_ADMIN".equals(user.getRole()) || "ROLE_MANAGER".equals(user.getRole());
     }
 
+    @Override
     public Repository saveRepository(Repository repository) {
         User user = getCurrentUser();
         repository.setUser(user);
@@ -40,15 +56,18 @@ public class RepositoryService {
         }
     }
 
+    @Override
     public List<Repository> getAllRepositories() {
         return repositoryRepository.findAll();
     }
 
+    @Override
     public Repository getRepositoryById(Long id) {
         return repositoryRepository.findById(id)
                 .orElseThrow(() -> new RepositoryNotFoundException("Repository not found with id: " + id));
     }
 
+    @Override
     public List<Repository> getOwnedRepositories() {
         User user = getCurrentUser();
         if (isPrivileged(user)) {
@@ -57,6 +76,7 @@ public class RepositoryService {
         return repositoryRepository.findByUser(user);
     }
 
+    @Override
     public Repository updateRepository(Long id, Repository repositoryDetails) {
         Repository repository = getRepositoryById(id);
         User currentUser = getCurrentUser();
@@ -76,6 +96,7 @@ public class RepositoryService {
         return repositoryRepository.save(repository);
     }
 
+    @Override
     public void deleteRepository(Long id) {
         Repository repository = repositoryRepository.findById(id)
                 .orElseThrow(() -> new RepositoryNotFoundException("Repository not found"));
