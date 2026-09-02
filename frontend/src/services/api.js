@@ -5,7 +5,7 @@ const api = axios.create({
 });
 
 // Request interceptor — attach the JWT from localStorage's 'user' object
-api.interceptors.request.use(
+api?.interceptors?.request?.use(
   (config) => {
     const rawUser = localStorage.getItem("user");
     if (rawUser) {
@@ -24,10 +24,10 @@ api.interceptors.request.use(
 );
 
 // Response interceptor — on 401, clear session and bounce to login
-api.interceptors.response.use(
+api?.interceptors?.response?.use(
   (response) => response,
   (error) => {
-    if (error.response && error.response.status === 401) {
+    if (error?.response && error.response.status === 401) {
       localStorage.removeItem("token");
       localStorage.removeItem("role");
       localStorage.removeItem("user");
