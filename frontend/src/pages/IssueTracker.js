@@ -81,8 +81,11 @@ function IssueTracker() {
 
   return (
     <div>
-      <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 16 }}>
-        <h2>Issue Tracker</h2>
+      <div className="dp-page-header">
+        <div>
+          <h2>Issue Tracker</h2>
+          <p>Open and closed issues across every repository you have access to.</p>
+        </div>
         <Button type="primary" onClick={() => setModalOpen(true)}>
           Report Issue
         </Button>

@@ -51,7 +51,12 @@ function ProductivityScore() {
 
   return (
     <div>
-      <h2>Developer Productivity Score</h2>
+      <div className="dp-page-header">
+        <div>
+          <h2>Productivity Score</h2>
+          <p>Commits, merged PRs, and resolved issues, weighted into one score.</p>
+        </div>
+      </div>
 
       {isAdminOrManager ? (
         <>

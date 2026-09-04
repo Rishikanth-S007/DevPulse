@@ -43,7 +43,12 @@ function AdminDashboard() {
 
   return (
     <div>
-      <h2>Admin Dashboard</h2>
+      <div className="dp-page-header">
+        <div>
+          <h2>Admin Dashboard</h2>
+          <p>System health and user management, visible to admins only.</p>
+        </div>
+      </div>
 
       {stats && (
         <Row gutter={16} style={{ marginBottom: 24 }}>

@@ -52,7 +52,12 @@ function CommitActivity() {
   };
 
   const columns = [
-    { title: "Hash", dataIndex: "commitHash", key: "commitHash" },
+    {
+      title: "Hash",
+      dataIndex: "commitHash",
+      key: "commitHash",
+      render: (hash) => <span className="dp-mono">{hash}</span>,
+    },
     { title: "Message", dataIndex: "message", key: "message" },
     { title: "Author", dataIndex: "author", key: "author" },
     { title: "Repository", dataIndex: ["repository", "repoName"], key: "repo" },
@@ -67,8 +72,11 @@ function CommitActivity() {
 
   return (
     <div>
-      <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 16 }}>
-        <h2>Commit Activity</h2>
+      <div className="dp-page-header">
+        <div>
+          <h2>Commit Activity</h2>
+          <p>Verified and pending commits across your linked repositories.</p>
+        </div>
         <Button type="primary" onClick={() => setModalOpen(true)}>
           Add Activity
         </Button>
