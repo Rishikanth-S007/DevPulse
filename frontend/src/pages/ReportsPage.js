@@ -47,7 +47,12 @@ function ReportsPage() {
 
   return (
     <div>
-      <h2>Reports</h2>
+      <div className="dp-page-header">
+        <div>
+          <h2>Reports</h2>
+          <p>Auto-generated summaries across your team, repositories, and activity.</p>
+        </div>
+      </div>
       <Tabs items={items} />
     </div>
   );

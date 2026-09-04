@@ -114,8 +114,11 @@ function PullRequestDashboard() {
 
   return (
     <div>
-      <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 16 }}>
-        <h2>Pull Request Workflow</h2>
+      <div className="dp-page-header">
+        <div>
+          <h2>Pull Request Workflow</h2>
+          <p>Track review status from open through merged or rejected.</p>
+        </div>
         <Button type="primary" onClick={() => setModalOpen(true)}>
           Create PR
         </Button>

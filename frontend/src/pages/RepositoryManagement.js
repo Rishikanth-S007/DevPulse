@@ -75,7 +75,12 @@ function RepositoryManagement() {
     },
     { title: "Repository Name", dataIndex: "repoName", key: "repoName" },
     { title: "Owner", dataIndex: "owner", key: "owner" },
-    { title: "URL", dataIndex: "repoUrl", key: "repoUrl" },
+    {
+      title: "URL",
+      dataIndex: "repoUrl",
+      key: "repoUrl",
+      render: (url) => <span className="dp-mono">{url}</span>,
+    },
     {
       title: "Actions",
       key: "actions",
@@ -94,8 +99,11 @@ function RepositoryManagement() {
 
   return (
     <div>
-      <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 16 }}>
-        <h2>Repository Management</h2>
+      <div className="dp-page-header">
+        <div>
+          <h2>Repositories</h2>
+          <p>Linked GitHub and GitLab repositories tracked by DevPulse.</p>
+        </div>
         <Button type="primary" onClick={openAddModal}>
           Add Repository
         </Button>

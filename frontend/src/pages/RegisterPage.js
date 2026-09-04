@@ -1,6 +1,6 @@
 import React from "react";
 import { Form, Input, Button, Select, message } from "antd";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import authService from "../services/authService";
 
 const { Option } = Select;
@@ -17,7 +17,7 @@ function RegisterPage() {
         password: values.password,
         role: values.role,
       });
-      message.success("Registration successful! Please log in.");
+      message.success("Account created — sign in to continue");
       navigate("/login");
     } catch (err) {
       const apiMessage =
@@ -28,60 +28,90 @@ function RegisterPage() {
   };
 
   return (
-    <div style={{ maxWidth: 420, margin: "60px auto" }}>
-      <h2>Create your DevPulse account</h2>
-      <Form layout="vertical" onFinish={onFinish}>
-        <Form.Item
-          label="Full Name"
-          name="fullName"
-          rules={[{ required: true, message: "Full name is required" }]}
-        >
-          <Input />
-        </Form.Item>
-        <Form.Item
-          label="Email"
-          name="email"
-          rules={[
-            { required: true, message: "Email is required" },
-            { type: "email", message: "Enter a valid email address" },
-          ]}
-        >
-          <Input />
-        </Form.Item>
-        <Form.Item
-          label="Username"
-          name="username"
-          rules={[{ required: true, message: "Username is required" }]}
-        >
-          <Input />
-        </Form.Item>
-        <Form.Item
-          label="Password"
-          name="password"
-          rules={[
-            { required: true, message: "Password is required" },
-            { min: 6, message: "Password must be at least 6 characters" },
-          ]}
-        >
-          <Input.Password />
-        </Form.Item>
-        <Form.Item
-          label="Role"
-          name="role"
-          rules={[{ required: true, message: "Please select a role" }]}
-        >
-          <Select placeholder="Select a role">
-            <Option value="ROLE_ADMIN">Admin</Option>
-            <Option value="ROLE_MANAGER">Manager</Option>
-            <Option value="ROLE_DEVELOPER">Developer</Option>
-          </Select>
-        </Form.Item>
-        <Form.Item>
-          <Button type="primary" htmlType="submit" block>
-            Register
-          </Button>
-        </Form.Item>
-      </Form>
+    <div
+      style={{
+        minHeight: "100vh",
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "center",
+        background: "var(--dp-navy)",
+        padding: "24px 0",
+      }}
+    >
+      <div
+        style={{
+          width: 420,
+          background: "#fff",
+          borderRadius: 12,
+          padding: "36px 32px",
+          boxShadow: "0 20px 60px rgba(11,30,61,0.35)",
+        }}
+      >
+        <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 4 }}>
+          <span className="dp-brand-mark" style={{ background: "var(--dp-teal)" }} />
+          <span style={{ fontWeight: 700, fontSize: 15, color: "var(--dp-navy)" }}>
+            DevPulse
+          </span>
+        </div>
+        <h2 style={{ margin: "8px 0 24px 0", fontSize: 22 }}>Create your account</h2>
+
+        <Form layout="vertical" onFinish={onFinish} requiredMark={false}>
+          <Form.Item
+            label="Full name"
+            name="fullName"
+            rules={[{ required: true, message: "Full name is required" }]}
+          >
+            <Input size="large" />
+          </Form.Item>
+          <Form.Item
+            label="Email"
+            name="email"
+            rules={[
+              { required: true, message: "Email is required" },
+              { type: "email", message: "Enter a valid email address" },
+            ]}
+          >
+            <Input size="large" />
+          </Form.Item>
+          <Form.Item
+            label="Username"
+            name="username"
+            rules={[{ required: true, message: "Username is required" }]}
+          >
+            <Input size="large" />
+          </Form.Item>
+          <Form.Item
+            label="Password"
+            name="password"
+            rules={[
+              { required: true, message: "Password is required" },
+              { min: 6, message: "At least 6 characters" },
+            ]}
+          >
+            <Input.Password size="large" />
+          </Form.Item>
+          <Form.Item
+            label="Role"
+            name="role"
+            rules={[{ required: true, message: "Select a role" }]}
+          >
+            <Select size="large" placeholder="Select a role">
+              <Option value="ROLE_ADMIN">Admin</Option>
+              <Option value="ROLE_MANAGER">Manager</Option>
+              <Option value="ROLE_DEVELOPER">Developer</Option>
+            </Select>
+          </Form.Item>
+          <Form.Item style={{ marginBottom: 12, marginTop: 8 }}>
+            <Button type="primary" htmlType="submit" size="large" block>
+              Create account
+            </Button>
+          </Form.Item>
+        </Form>
+
+        <div style={{ textAlign: "center", fontSize: 13, color: "var(--dp-muted)" }}>
+          Already have an account? <Link to="/login">Sign in</Link>
+        </div>
+      </div>
     </div>
   );
 }
