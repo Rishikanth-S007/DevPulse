@@ -2,7 +2,7 @@ import React from 'react';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 
 // Import your page & layout components
-import MainLayout from './components/MainLayout'; // Adjust paths as per your project structure
+import MainLayout from './layout/MainLayout'; // Adjust paths as per your project structure
 import LoginPage from './pages/LoginPage';
 import RegisterPage from './pages/RegisterPage';
 import RepositoryManagement from './pages/RepositoryManagement';
