@@ -4,6 +4,9 @@ import com.example.demo.exception.RepositoryConflictException;
 import com.example.demo.exception.RepositoryNotFoundException;
 import com.example.demo.model.Repository;
 import com.example.demo.model.User;
+import com.example.demo.repository.CommitActivityRepository;
+import com.example.demo.repository.IssueRepository;
+import com.example.demo.repository.PullRequestRepository;
 import com.example.demo.repository.RepositoryRepository;
 import com.example.demo.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
@@ -34,6 +37,9 @@ class RepositoryServiceImpl implements RepositoryService {
 
     private final RepositoryRepository repositoryRepository;
     private final UserRepository userRepository;
+    private final CommitActivityRepository commitActivityRepository;
+    private final IssueRepository issueRepository;
+    private final PullRequestRepository pullRequestRepository;
 
     private User getCurrentUser() {
         String username = SecurityContextHolder.getContext().getAuthentication().getName();
@@ -109,6 +115,12 @@ class RepositoryServiceImpl implements RepositoryService {
         if (!isPrivileged(currentUser) && !isOwner) {
             throw new RuntimeException("You do not have permission to delete this repository");
         }
+
+        // Remove dependent records first — MySQL's foreign key constraints reject
+        // deleting a repository that still has commits/issues/PRs pointing at it.
+        commitActivityRepository.deleteAll(commitActivityRepository.findByRepositoryId(id));
+        issueRepository.deleteAll(issueRepository.findByRepositoryId(id));
+        pullRequestRepository.deleteAll(pullRequestRepository.findByRepositoryId(id));
 
         repositoryRepository.deleteById(id);
     }
