@@ -32,7 +32,7 @@ public interface RepositoryService {
 }
 
 @Service
-@RequiredArgsConstructor
+
 class RepositoryServiceImpl implements RepositoryService {
 
     private final RepositoryRepository repositoryRepository;
