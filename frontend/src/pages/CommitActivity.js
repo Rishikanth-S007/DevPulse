@@ -22,7 +22,9 @@ function CommitActivity() {
   const username = auth.user ? auth.user.username : "";
 
   useEffect(() => {
-    api.get("/repositories").then((res) => setRepositories(res.data || []));
+    // /repositories/owned instead of /repositories — the plain endpoint is
+    // ADMIN/DEVELOPER only and 500'd for Manager logins hitting this dropdown.
+    api.get("/repositories/owned").then((res) => setRepositories(res.data || []));
   }, []);
 
   const loadCommits = (repoId) => {
@@ -52,12 +54,7 @@ function CommitActivity() {
   };
 
   const columns = [
-    {
-      title: "Hash",
-      dataIndex: "commitHash",
-      key: "commitHash",
-      render: (hash) => <span className="dp-mono">{hash}</span>,
-    },
+    { title: "Hash", dataIndex: "commitHash", key: "commitHash" },
     { title: "Message", dataIndex: "message", key: "message" },
     { title: "Author", dataIndex: "author", key: "author" },
     { title: "Repository", dataIndex: ["repository", "repoName"], key: "repo" },

@@ -12,8 +12,11 @@ function RepositoryManagement() {
   const [form] = Form.useForm();
 
   const loadRepositories = () => {
+    // /repositories/owned works for every role — Admin/Manager see everything,
+    // Developers see their own. Plain /repositories is ADMIN/DEVELOPER only,
+    // which is why this screen was failing for Manager logins.
     repositoryService
-      .getAll()
+      .getOwned()
       .then((res) => setRepositories(res.data || []))
       .catch(() => message.error("Unable to load repositories"));
   };
