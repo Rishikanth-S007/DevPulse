@@ -1,4 +1,4 @@
-package.com.example.demo.service;
+package com.example.demo.service;
 
 import com.example.demo.exception.RepositoryConflictException;
 import com.example.demo.exception.RepositoryNotFoundException;
@@ -32,7 +32,7 @@ public interface RepositoryService {
 }
 
 @Service
-
+@RequiredArgsConstructor
 class RepositoryServiceImpl implements RepositoryService {
 
     private final RepositoryRepository repositoryRepository;
