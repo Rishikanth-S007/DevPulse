@@ -95,8 +95,9 @@ function RegisterPage() {
             name="role"
             rules={[{ required: true, message: "Select a role" }]}
           >
+            {/* Admin is deliberately not offered here — there is exactly one
+                admin account, seeded at startup, never created via registration. */}
             <Select size="large" placeholder="Select a role">
-              <Option value="ROLE_ADMIN">Admin</Option>
               <Option value="ROLE_MANAGER">Manager</Option>
               <Option value="ROLE_DEVELOPER">Developer</Option>
             </Select>
