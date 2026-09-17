@@ -14,7 +14,10 @@ function IssueTracker() {
   const [form] = Form.useForm();
 
   const loadData = () => {
-    Promise.all([api.get("/issues"), api.get("/repositories")])
+    // /repositories/owned instead of /repositories — the plain endpoint is
+    // ADMIN/DEVELOPER only and 403'd for Manager, which failed this whole
+    // Promise.all (and therefore the whole page) even though /issues was fine.
+    Promise.all([api.get("/issues"), api.get("/repositories/owned")])
       .then(([issuesRes, reposRes]) => {
         setIssues(issuesRes.data || []);
         setRepositories(reposRes.data || []);
