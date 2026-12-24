@@ -23,7 +23,7 @@ public class RegisterRequest {
     @Email
     private String email;
 
-    @NotBlank
+    // Ignored: self-registered accounts are always ROLE_DEVELOPER. Kept so older clients still work.
     private String role;
 
     @NotBlank

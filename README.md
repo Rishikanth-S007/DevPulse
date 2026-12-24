@@ -69,16 +69,17 @@ Host: localhost
 Port: 3306
 ```
 
-Do not commit real passwords, JWT secrets, or production credentials. For local development, update `backend/src/main/resources/application.properties`, or provide equivalent values through your deployment configuration.
+`application.properties` holds no secrets. Everything sensitive is read from environment variables, and `.env.example` lists the names. The backend refuses to start without a `JWT_SECRET` of at least 32 characters:
 
-Recommended configuration properties:
+```bash
+export DB_PASSWORD='your-mysql-password'
+export JWT_SECRET="$(openssl rand -base64 48)"
+```
 
-```properties
-spring.datasource.url=jdbc:mysql://localhost:3306/DevPulse?createDatabaseIfNotExist=true&useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true
-spring.datasource.username=${DB_USERNAME:root}
-spring.datasource.password=***REMOVED***
-devpulse.app.jwtSecret=${JWT_SECRET:replace-with-a-long-random-secret}
-devpulse.app.jwtExpirationMs=${JWT_EXPIRATION_MS:86400000}
+To run without MySQL, start the seeded in-memory demo instead:
+
+```bash
+SPRING_PROFILES_ACTIVE=demo ./mvnw spring-boot:run
 ```
 
 The application uses Hibernate's `ddl-auto=update` setting for development. Use an explicit migration strategy before deploying to production.
@@ -101,16 +102,20 @@ cd backend
 
 The API starts at `http://localhost:8080`.
 
-The backend seeds one administrator account on first startup when the configured username does not already exist. Development defaults are:
+The backend seeds one administrator account on startup only when `ADMIN_PASSWORD` is set and the username does not already exist. There is no default password: without the variable, no administrator is created.
 
-| Property | Default |
+| Variable | Default |
 | --- | --- |
-| `devpulse.admin.username` | `admin` |
-| `devpulse.admin.password` | `Admin@123` |
-| `devpulse.admin.email` | `admin@devpulse.com` |
-| `devpulse.admin.fullName` | `System Administrator` |
+| `ADMIN_USERNAME` | `admin` |
+| `ADMIN_PASSWORD` | none (required to seed) |
+| `ADMIN_EMAIL` | `admin@devpulse.local` |
+| `ADMIN_FULL_NAME` | `System Administrator` |
 
-Override these values in a local environment and change the password before using the application outside local development.
+Self-registration always creates a `ROLE_DEVELOPER` account. Managers and admins are created by seeding or by an administrator.
+
+### Hosted demo
+
+`render.yaml` deploys the API as a Docker service with `SPRING_PROFILES_ACTIVE=demo`. That profile uses an in-memory H2 database, reseeded on every start with a small labelled sample team, and does not create an administrator. Set `CORS_ALLOWED_ORIGINS` to the frontend origin and `DEMO_PASSWORD` to the password for the `demo.manager` and `demo.dev` accounts. `GET /api/health` is the health check.
 
 ### 4. Start the frontend
 
@@ -185,7 +190,7 @@ On Windows, replace `./mvnw` with `.\mvnw.cmd`.
 ## Configuration notes
 
 - The frontend API base URL is defined in `frontend/src/services/api.js`.
-- CORS is currently configured for the local frontend origin `http://localhost:3000`.
+- CORS origins come from `CORS_ALLOWED_ORIGINS` (default `http://localhost:3000`).
 - JWT authentication is stateless; tokens are stored by the frontend and attached to API requests.
 - Database schema updates are managed automatically in development through Hibernate.
 - Use environment-specific configuration and a secret manager for production credentials.
@@ -194,8 +199,8 @@ On Windows, replace `./mvnw` with `.\mvnw.cmd`.
 
 Before deploying DevPulse:
 
-1. Replace all development passwords and the JWT secret.
-2. Restrict CORS to the production frontend origin.
+1. Set a strong `JWT_SECRET` and database password through the environment. Rotate them if they were ever committed.
+2. Set `CORS_ALLOWED_ORIGINS` to the production frontend origin only.
 3. Use HTTPS for both frontend and backend traffic.
 4. Disable SQL logging and review database permissions.
 5. Replace automatic schema updates with versioned database migrations.

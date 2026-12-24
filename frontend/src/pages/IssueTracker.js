@@ -36,7 +36,7 @@ function IssueTracker() {
         title: values.title,
         status: "OPEN",
         priority: values.priority,
-        repository: { id: values.repositoryId },
+        repositoryId: values.repositoryId,
       });
       message.success("Issue reported successfully");
       setModalOpen(false);

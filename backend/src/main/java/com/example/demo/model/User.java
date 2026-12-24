@@ -1,5 +1,6 @@
 package com.example.demo.model;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 
@@ -26,6 +27,7 @@ public class User {
     @NotBlank
     @Size(max = 50)
     private String username;
+    @JsonIgnore
     @NotBlank
     @Size(max = 120)    
     private String password;

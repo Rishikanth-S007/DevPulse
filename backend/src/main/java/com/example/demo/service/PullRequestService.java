@@ -1,6 +1,8 @@
 package com.example.demo.service;
 
 import com.example.demo.dto.PullRequestDTO;
+import com.example.demo.exception.ConflictException;
+import com.example.demo.exception.NotFoundException;
 import com.example.demo.model.PullRequest;
 import com.example.demo.model.Repository;
 import com.example.demo.model.User;
@@ -30,7 +32,7 @@ public class PullRequestService {
 
     public PullRequest createPullRequest(PullRequestDTO dto) {
         Repository repository = repositoryRepository.findById(dto.getRepositoryId())
-                .orElseThrow(() -> new RuntimeException("Repository not found"));
+                .orElseThrow(() -> new NotFoundException("Repository not found"));
 
         User currentUser = getCurrentUser();
 
@@ -51,17 +53,24 @@ public class PullRequestService {
         return pullRequestRepository.findAll();
     }
 
-    public PullRequest mergePullRequest(Long id) {
+    private PullRequest findDecidable(Long id) {
         PullRequest pr = pullRequestRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Pull request not found"));
+                .orElseThrow(() -> new NotFoundException("Pull request not found"));
+        if (!"OPEN".equals(pr.getStatus()) && !"REVIEWING".equals(pr.getStatus())) {
+            throw new ConflictException("Pull request is already " + pr.getStatus().toLowerCase());
+        }
+        return pr;
+    }
+
+    public PullRequest mergePullRequest(Long id) {
+        PullRequest pr = findDecidable(id);
         pr.setStatus("MERGED");
         pr.setMergedAt(LocalDateTime.now());
         return pullRequestRepository.save(pr);
     }
 
     public PullRequest rejectPullRequest(Long id) {
-        PullRequest pr = pullRequestRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Pull request not found"));
+        PullRequest pr = findDecidable(id);
         pr.setStatus("REJECTED");
         return pullRequestRepository.save(pr);
     }

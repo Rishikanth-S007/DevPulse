@@ -10,19 +10,37 @@ import org.springframework.stereotype.Component;
 
 import java.nio.charset.StandardCharsets;
 import java.security.Key;
+import java.security.MessageDigest;
+import java.security.NoSuchAlgorithmException;
 import java.util.Date;
 
 @Component
 public class JwtUtil {
 
-    @Value("${devpulse.app.jwtSecret}")
-    private String secretKey;
+    static final int MIN_SECRET_LENGTH = 32;
 
-    @Value("${devpulse.app.jwtExpirationMs}")
-    private int jwtExpirationMs;
+    private final Key signingKey;
+    private final long jwtExpirationMs;
 
-    private Key getSigningKey() {
-        return Keys.hmacShaKeyFor(secretKey.getBytes(StandardCharsets.UTF_8));
+    public JwtUtil(@Value("${devpulse.app.jwtSecret:}") String secret,
+                   @Value("${devpulse.app.jwtExpirationMs:86400000}") long jwtExpirationMs) {
+        if (secret == null || secret.length() < MIN_SECRET_LENGTH) {
+            throw new IllegalStateException(
+                    "JWT_SECRET is missing or shorter than " + MIN_SECRET_LENGTH
+                            + " characters. Generate one with: openssl rand -base64 48");
+        }
+        this.signingKey = Keys.hmacShaKeyFor(sha512(secret));
+        this.jwtExpirationMs = jwtExpirationMs;
+    }
+
+    // HS512 needs a 64-byte key. Hashing the configured secret gives one for any secret
+    // of at least 32 characters, so a hosting platform's generated value is enough.
+    private static byte[] sha512(String secret) {
+        try {
+            return MessageDigest.getInstance("SHA-512").digest(secret.getBytes(StandardCharsets.UTF_8));
+        } catch (NoSuchAlgorithmException e) {
+            throw new IllegalStateException("SHA-512 is not available", e);
+        }
     }
 
     public String generateToken(UserDetails userDetails) {
@@ -30,7 +48,7 @@ public class JwtUtil {
                 .setSubject(userDetails.getUsername())
                 .setIssuedAt(new Date())
                 .setExpiration(new Date(System.currentTimeMillis() + jwtExpirationMs))
-                .signWith(getSigningKey(), SignatureAlgorithm.HS512)
+                .signWith(signingKey, SignatureAlgorithm.HS512)
                 .compact();
     }
 
@@ -47,7 +65,7 @@ public class JwtUtil {
 
     public String extractUsername(String token) {
         return Jwts.parserBuilder()
-                .setSigningKey(getSigningKey())
+                .setSigningKey(signingKey)
                 .build()
                 .parseClaimsJws(token)
                 .getBody()
@@ -56,7 +74,7 @@ public class JwtUtil {
 
     private boolean isTokenExpired(String token) {
         Date expiration = Jwts.parserBuilder()
-                .setSigningKey(getSigningKey())
+                .setSigningKey(signingKey)
                 .build()
                 .parseClaimsJws(token)
                 .getBody()

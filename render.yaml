@@ -1,0 +1,18 @@
+# Hosted demo of the DevPulse API: seeded in-memory H2, no external database.
+services:
+  - type: web
+    name: devpulse-api
+    runtime: docker
+    plan: free
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: ./backend
+    healthCheckPath: /api/health
+    envVars:
+      - key: SPRING_PROFILES_ACTIVE
+        value: demo
+      - key: JWT_SECRET
+        generateValue: true
+      - key: CORS_ALLOWED_ORIGINS
+        sync: false   # e.g. https://<your-devpulse>.vercel.app,https://rishikanth-s.vercel.app
+      - key: DEMO_PASSWORD
+        sync: false   # shown on the demo login screen

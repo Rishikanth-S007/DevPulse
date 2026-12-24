@@ -3,6 +3,7 @@ package com.example.demo.controller;
 import com.example.demo.dto.PullRequestDTO;
 import com.example.demo.model.PullRequest;
 import com.example.demo.service.PullRequestService;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
@@ -18,7 +19,7 @@ public class PullRequestController {
     private final PullRequestService pullRequestService;
 
     @PostMapping
-    public ResponseEntity<PullRequest> createPullRequest(@RequestBody PullRequestDTO dto) {
+    public ResponseEntity<PullRequest> createPullRequest(@Valid @RequestBody PullRequestDTO dto) {
         return ResponseEntity.ok(pullRequestService.createPullRequest(dto));
     }
 

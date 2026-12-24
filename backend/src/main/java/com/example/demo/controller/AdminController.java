@@ -1,5 +1,7 @@
 package com.example.demo.controller;
 
+import com.example.demo.dto.UserSummary;
+
 import com.example.demo.model.User;
 import com.example.demo.service.AdminService;
 import lombok.RequiredArgsConstructor;
@@ -26,7 +28,7 @@ public class AdminController {
     }
 
     @GetMapping("/users")
-    public ResponseEntity<List<User>> getAllUsers() {
+    public ResponseEntity<List<UserSummary>> getAllUsers() {
         return ResponseEntity.ok(adminService.getAllUsers());
     }
 }

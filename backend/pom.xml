@@ -71,6 +71,13 @@
             <version>8.3.0</version>
         </dependency>
 
+        <!-- H2: in-memory database for the hosted demo profile -->
+        <dependency>
+            <groupId>com.h2database</groupId>
+            <artifactId>h2</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+
         <!-- JWT -->
         <dependency>
             <groupId>io.jsonwebtoken</groupId>

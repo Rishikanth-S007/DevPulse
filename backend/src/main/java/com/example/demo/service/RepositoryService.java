@@ -1,5 +1,6 @@
 package com.example.demo.service;
 
+import com.example.demo.exception.ForbiddenOperationException;
 import com.example.demo.exception.RepositoryConflictException;
 import com.example.demo.exception.RepositoryNotFoundException;
 import com.example.demo.model.Repository;
@@ -91,7 +92,7 @@ class RepositoryServiceImpl implements RepositoryService {
                 && repository.getUser().getId().equals(currentUser.getId());
 
         if (!isPrivileged(currentUser) && !isOwner) {
-            throw new RuntimeException("You do not have permission to update this repository");
+            throw new ForbiddenOperationException("You do not have permission to update this repository");
         }
 
         repository.setRepoName(repositoryDetails.getRepoName());
@@ -113,7 +114,7 @@ class RepositoryServiceImpl implements RepositoryService {
                 && repository.getUser().getId().equals(currentUser.getId());
 
         if (!isPrivileged(currentUser) && !isOwner) {
-            throw new RuntimeException("You do not have permission to delete this repository");
+            throw new ForbiddenOperationException("You do not have permission to delete this repository");
         }
 
         // Remove dependent records first — MySQL's foreign key constraints reject

@@ -3,16 +3,19 @@ package com.example.demo.config;
 import com.example.demo.model.User;
 import com.example.demo.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.CommandLineRunner;
+import org.springframework.context.annotation.Profile;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Component;
 
-// Seeds exactly one ROLE_ADMIN account on startup, if none already exists.
-// This is the only way an admin account gets created — registerUser() in
-// AuthService refuses ROLE_ADMIN outright, so this is the single source of
-// truth for admin credentials.
+// Seeds one ROLE_ADMIN account on startup, but only when ADMIN_PASSWORD is set.
+// There is no built-in default password: without the variable no administrator is created.
+// The demo profile has its own seeder (DemoDataSeeder), so this one is skipped there.
+@Slf4j
 @Component
+@Profile("!demo")
 @RequiredArgsConstructor
 public class DataInitializer implements CommandLineRunner {
 
@@ -22,10 +25,10 @@ public class DataInitializer implements CommandLineRunner {
     @Value("${devpulse.admin.username:admin}")
     private String adminUsername;
 
-    @Value("${devpulse.admin.password:Admin@123}")
+    @Value("${devpulse.admin.password:}")
     private String adminPassword;
 
-    @Value("${devpulse.admin.email:admin@devpulse.com}")
+    @Value("${devpulse.admin.email:admin@devpulse.local}")
     private String adminEmail;
 
     @Value("${devpulse.admin.fullName:System Administrator}")
@@ -33,10 +36,13 @@ public class DataInitializer implements CommandLineRunner {
 
     @Override
     public void run(String... args) {
+        if (adminPassword == null || adminPassword.isBlank()) {
+            log.warn("ADMIN_PASSWORD is not set, so no administrator account was seeded.");
+            return;
+        }
         if (userRepository.existsByUsername(adminUsername)) {
             return;
         }
-
         User admin = new User(
                 adminUsername,
                 adminEmail,
@@ -45,7 +51,6 @@ public class DataInitializer implements CommandLineRunner {
                 adminFullName
         );
         userRepository.save(admin);
-
-        System.out.println("Seeded default admin account — username: " + adminUsername);
+        log.info("Seeded administrator account '{}'.", adminUsername);
     }
 }

@@ -1,5 +1,6 @@
 package com.example.demo.service;
 
+import com.example.demo.dto.UserSummary;
 import com.example.demo.model.User;
 import com.example.demo.repository.PullRequestRepository;
 import com.example.demo.repository.RepositoryRepository;
@@ -9,6 +10,7 @@ import org.springframework.stereotype.Service;
 
 import java.util.HashMap;
 import java.util.List;
+import java.util.stream.Collectors;
 import java.util.Map;
 
 @Service
@@ -28,7 +30,7 @@ public class AdminService {
         return stats;
     }
 
-    public List<User> getAllUsers() {
-        return userRepository.findAll();
+    public List<UserSummary> getAllUsers() {
+        return userRepository.findAll().stream().map(UserSummary::new).collect(Collectors.toList());
     }
 }
