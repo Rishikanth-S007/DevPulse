@@ -1,20 +1,10 @@
 import React from 'react';
-import ReactDOM from 'react-dom/client';
-import { Provider } from 'react-redux';
-import { ConfigProvider } from 'antd';
-
+import { createRoot } from 'react-dom/client';
 import App from './App';
-import store from './store'; // Adjust import path if needed
-import themeConfig from './theme';
-import './index.css';
+import './styles.css';
 
-const root = ReactDOM.createRoot(document.getElementById('root'));
-root.render(
+createRoot(document.getElementById('root')).render(
   <React.StrictMode>
-    <Provider store={store}>
-      <ConfigProvider theme={themeConfig}>
-        <App />
-      </ConfigProvider>
-    </Provider>
+    <App />
   </React.StrictMode>
 );
